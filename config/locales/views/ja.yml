@@ -49,6 +49,7 @@ ja:
       tag: タグ
       created_at: 作成日
     incident_profile:
+      no_tag: 未設定
       no_explanation: 未記入
   books:
     search:
