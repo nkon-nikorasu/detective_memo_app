@@ -27,6 +27,7 @@ ja:
   incidents:
     index:
       title: 事件記録一覧
+      no_incident: まだ事件記録がありません。最初の事件を登録してみましょう。
     new:
       title: 事件記録新規作成
     edit:
