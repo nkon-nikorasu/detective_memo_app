@@ -13,7 +13,7 @@
     <% if @incidents.present? %>
       <%= render @incidents %>
     <% else %>
-      <p>まだ事件記録がありません。最初の事件を登録してみましょう。</p>
+      <p><%= t('.no_incident') %></p>
     <% end %>
   </div>
   <div class="flex justify-center mb-3">
