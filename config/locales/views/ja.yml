@@ -38,7 +38,6 @@ ja:
       no_book: ※書籍登録されていません。
       edit: 編集
     incident:
-      book: 書籍名
       name: 事件名
       tag: タグ
       no_tag: 未設定
