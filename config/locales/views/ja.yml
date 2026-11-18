@@ -30,7 +30,7 @@ ja:
       no_incident: まだ事件記録がありません。最初の事件を登録してみましょう。
       new_incident: 新規作成
     new:
-      title: 事件記録新規作成
+      title: 事件記録登録
     edit:
       title: 事件記録編集
     show:
