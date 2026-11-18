@@ -35,12 +35,8 @@ ja:
       title: 事件記録編集
     show:
       title: 事件詳細
-      incident_time: 時系列
-      character: 登場人物
-      date: 日時
-      move: 行動・移動
-      memo: 推理メモ
-      memos: 推理メモ一覧
+      no_book: ※書籍登録されていません。
+      edit: 編集
     incident:
       book: 書籍名
       name: 事件名
