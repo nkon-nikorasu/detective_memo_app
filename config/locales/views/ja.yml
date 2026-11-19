@@ -63,6 +63,8 @@ ja:
         prompt: 検索項目を選択してください
         title: タイトル
         author: 著者
+    autocomplete:
+      no_data: 候補が見つかりませんでした。検索ボタンからも検索できます。
   incident_times:
     edit:
       title: 時系列表編集
