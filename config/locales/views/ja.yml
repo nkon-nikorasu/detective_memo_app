@@ -79,6 +79,8 @@ ja:
       title: 登場人物登録
       index: 登場人物一覧
       new_character: 人物登録
+    new: 
+      title: 登場人物登録
   character_relationships:
     index:
       title: 人物関係登録
