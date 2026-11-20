@@ -17,7 +17,7 @@
       <div class="flex items-center justify-center p-2 border-b md:border-b-0">
         <p>
           <%= Character.human_attribute_name(:gender) %>:
-          <%= character.gender_i18n.presence || "未設定" %>
+          <%= character.gender_i18n.presence || t('.no_gender') %>
         </p>
       </div>
 
@@ -29,7 +29,7 @@
       <div class="flex items-center justify-center p-2 border-b">
         <p>
           <%= Character.human_attribute_name(:age) %>:
-          <%= character.age.presence || "未設定" %>
+          <%= character.age.presence || t('.no_age') %>
         </p>
       </div>
 
