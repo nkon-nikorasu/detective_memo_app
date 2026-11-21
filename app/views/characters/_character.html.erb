@@ -36,7 +36,7 @@
       <div class="flex items-center justify-center p-2 border-b md:border-b-0">
         <p class="break-words min-w-0">
           <%= Character.human_attribute_name(:role) %>:
-          <%= character.role.presence || "未設定" %>
+          <%= character.role.presence || t('.no_role') %>
         </p>
       </div>
 
