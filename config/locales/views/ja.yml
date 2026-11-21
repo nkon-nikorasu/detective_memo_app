@@ -85,6 +85,8 @@ ja:
       no_gender: 未設定
       no_age: 未設定
       no_role: 未設定
+      edit: 編集
+      delete: 削除
   character_relationships:
     index:
       title: 人物関係登録
