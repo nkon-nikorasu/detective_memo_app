@@ -87,6 +87,12 @@ ja:
       no_role: 未設定
       edit: 編集
       delete: 削除
+    form:
+      name_placeholder: 名前を入力してください
+      gender_blank: 指定なし
+      age_placeholder: 年齢を入力してください＊任意
+      role_placeholder: 職業を入力してください＊任意
+      body_placeholder: 人物像を記述してください
   character_relationships:
     index:
       title: 人物関係登録
