@@ -65,6 +65,8 @@ ja:
   incident_times:
     edit:
       title: 事件時系列編集
+    new:
+      title: 事件時系列登録
     index:
       title: 事件時系列登録
       new_incident_time: 事件時系列登録
