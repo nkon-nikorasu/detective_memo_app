@@ -4,7 +4,7 @@
     <p class="text-3xl md:text-5xl"><%= t('.title') %></p>
   </div>
   <div class="flex flex-col items-center py-2">
-    <%= link_to "時系列登録",
+    <%= link_to t('.new_incident_time'),
                 new_incident_incident_time_path(@incident),
                 data: { turbo_frame: "modal" },
                 class: "border-2 rounded-xl h-10 px-4 flex items-center hover:bg-gray-500 active:bg-black active:text-white" %>
@@ -20,8 +20,8 @@
           <th class="min-w-24"><%= IncidentTime.human_attribute_name(:position) %></th>
           <th class="min-w-32"><%= t('.date') %></th>
           <th class="min-w-48"><%= IncidentTime.human_attribute_name(:body) %></th>
-          <th class="min-w-16">更新</th>
-          <th class="min-w-16">削除</th>
+          <th class="min-w-16"><%= t('.edit') %></th>
+          <th class="min-w-16"><%= t('.delete') %></th>
         </tr>
       </thead>
       <tbody id="table-time-record">
