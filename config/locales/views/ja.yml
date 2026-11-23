@@ -67,11 +67,14 @@ ja:
       no_data: 候補が見つかりませんでした。検索ボタンからも検索できます。
   incident_times:
     edit:
-      title: 時系列表編集
+      title: 事件時系列編集
     index:
       title: 事件時系列登録
       date: 日時
       index: 時系列一覧
+    incident_time:
+      edit: 更新
+      delete: 削除
   characters:
     edit:
       title: 登場人物編集
