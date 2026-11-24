@@ -112,6 +112,8 @@ ja:
     index:
       title: 推理メモ
       index: 推理メモ一覧
+    form:
+      body_placeholder: メモを記述してください
   header:
     login: ログイン
     logout: ログアウト
