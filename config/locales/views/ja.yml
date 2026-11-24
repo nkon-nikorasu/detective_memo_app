@@ -117,6 +117,9 @@ ja:
       new_incident_memo: メモ登録
     form:
       body_placeholder: メモを記述してください
+    memo:
+      edit: 編集
+      delete: 削除
   header:
     login: ログイン
     logout: ログアウト
