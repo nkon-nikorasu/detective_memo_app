@@ -11,9 +11,12 @@ ja:
       book_api_error: "書籍情報の取得に失敗しました。時間をおいて再度お試しください。"
   helpers:
     submit:
+      display: 表示
       create: 登録
       submit: 保存
       update: 更新
+      edit: 編集
+      delete: 削除
   start_pages:
     top:
       title: トップページ
@@ -106,6 +109,10 @@ ja:
       no_relationships: 人物関係が登録されていません
     edit:
       title: 人物関係編集
+    new:
+      title: 人物関係登録
+    character_relationship_card:
+      no_impression: 未設定
   memos:
     new:
       title: メモ登録
