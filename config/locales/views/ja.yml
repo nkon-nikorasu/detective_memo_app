@@ -103,7 +103,7 @@ ja:
       title: 人物関係登録
       index: 人物関係表
       mermaid: 人物相関図
-      no_relationships: "人物関係が登録されていません"
+      no_relationships: 人物関係が登録されていません
     edit:
       title: 人物関係編集
   memos:
