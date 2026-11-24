@@ -114,6 +114,7 @@ ja:
     index:
       title: 推理メモ
       index: 推理メモ一覧
+      new_incident_memo: メモ登録
     form:
       body_placeholder: メモを記述してください
   header:
