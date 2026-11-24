@@ -107,6 +107,8 @@ ja:
     edit:
       title: 人物関係編集
   memos:
+    new:
+      title: メモ登録
     edit:
       title: メモ編集
     index:
