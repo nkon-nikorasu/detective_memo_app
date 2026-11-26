@@ -108,9 +108,9 @@ ja:
       mermaid: 人物相関図
       no_relationships: 人物関係が登録されていません
     edit:
-      title: 人物関係編集
+      title: 登場人物関係編集
     new:
-      title: 人物関係登録
+      title: 登場人物関係登録
     character_relationship_card:
       no_impression: 未設定
     relationships_table:
