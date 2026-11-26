@@ -113,6 +113,8 @@ ja:
       title: 人物関係登録
     character_relationship_card:
       no_impression: 未設定
+    relationships_table:
+      no_relationship: 人物関係が登録されていません。
   memos:
     new:
       title: メモ登録
