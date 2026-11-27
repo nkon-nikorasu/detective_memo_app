@@ -111,6 +111,8 @@ ja:
       title: 登場人物関係編集
     new:
       title: 登場人物関係登録
+    character_selector:
+      prompt: 人物を選択してください
     character_relationship_card:
       no_impression: 未設定
     relationships_table:
