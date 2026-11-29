@@ -5,7 +5,7 @@
       <summary class="cursor-pointer list-none">
         <span class="underline decoration-dotted">
           <%= @character.name %>
-        </span>の人物関係
+        </span><%= t('.for_relationship') %>
       </summary>
 
       <div class="mt-3 mx-3 p-3 bg-white border rounded-lg shadow-md text-left text-base">
@@ -36,7 +36,7 @@
 
         <span class="block whitespace-pre-wrap"><%= @character.body.presence || "未設定" %></span>
       </span>
-    </span>の人物関係
+    </span><%= t('.for_relationship') %>
   </p>
 
   <% if @character_relationships.present? %>
