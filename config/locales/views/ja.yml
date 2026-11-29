@@ -116,6 +116,7 @@ ja:
     character_relationship_card:
       no_impression: 未設定
     relationships_table:
+      for_relationship: の人物関係
       no_relationship: 人物関係が登録されていません。
   memos:
     new:
