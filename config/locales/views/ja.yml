@@ -137,3 +137,5 @@ ja:
     logout: ログアウト
     sign_up: 新規登録
     incidents: 事件記録一覧
+  sidebar:
+    title: 事件メニュー
