@@ -5,12 +5,12 @@
       <summary class="cursor-pointer list-none">
         <span class="underline decoration-dotted">
           <%= @character.name %>
-        </span>の人物関係
+        </span><%= t('.for_relationship') %>
       </summary>
 
       <div class="mt-3 mx-3 p-3 bg-white border rounded-lg shadow-md text-left text-base">
         <p class="font-bold mb-2">
-          <%= @character.name %>
+          <%= Character.human_attribute_name(:body) %>
         </p>
 
         <p class="whitespace-pre-wrap break-words"><%= @character.body.presence || "未設定" %></p>
@@ -36,7 +36,7 @@
 
         <span class="block whitespace-pre-wrap"><%= @character.body.presence || "未設定" %></span>
       </span>
-    </span>の人物関係
+    </span><%= t('.for_relationship') %>
   </p>
 
   <% if @character_relationships.present? %>
@@ -59,8 +59,8 @@
             <th class="border p-2">
               <%= CharacterRelationship.human_attribute_name(:target_character_id) %> → <%= @character.name %>
             </th>
-            <th class="whitespace-nowrap">更新</th>
-            <th class="whitespace-nowrap">削除</th>
+            <th class="whitespace-nowrap"><%= t('helpers.submit.update') %></th>
+            <th class="whitespace-nowrap"><%= t('helpers.submit.delete') %></th>
           </tr>
         </thead>
         <tbody>
@@ -70,7 +70,7 @@
     </div>
   <% else %>
     <p class="text-center p-5 text-gray-500">
-      人物関係が登録されていません。
+      <%= t('.no_relationship') %>
     </p>
   <% end %>
 <% end %>

@@ -7,11 +7,11 @@
                           :id,
                           :name,
                           {
-                            prompt: "人物を選択してください",
+                            prompt: t('.prompt'),
                             selected: @character&.id
                           },
                           class: "p-2 border-2 rounded-xl" %>
 
-  <%= f.submit "表示",
+  <%= f.submit t('helpers.submit.display'),
                class: "border-2 rounded-xl px-3 ml-2 hover:bg-gray-500" %>
 <% end %>

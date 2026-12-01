@@ -13,6 +13,6 @@
   <% end %>
 <% elsif params[:q].to_s.length >= 2 %>
   <li class="px-4 py-3 text-gray-500" role="status">
-    候補が見つかりませんでした。検索ボタンからも検索できます。
+    <%= t('.no_data') %>
   </li>
 <% end %>

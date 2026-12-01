@@ -1,29 +1,29 @@
 <ul class="space-y-2">
   <li>
-    <%= incident_menu_link("事件詳細", incident_path(@incident), "incidents") %>
+    <%= incident_menu_link(t('.incident_show'), incident_path(@incident), "incidents") %>
   </li>
 
   <li>
     <%= incident_menu_link(
-          @incident.book.present? ? "書籍変更" : "書籍登録",
+          @incident.book.present? ? t('.book_update') : t('.book_create'),
           search_incident_books_path(@incident),
           "books"
         ) %>
   </li>
 
   <li>
-    <%= incident_menu_link("登場人物登録", incident_characters_path(@incident), "characters") %>
+    <%= incident_menu_link(t('.character_index'), incident_characters_path(@incident), "characters") %>
   </li>
 
   <li>
-    <%= incident_menu_link("人物相関図", incident_character_relationships_path(@incident), "character_relationships") %>
+    <%= incident_menu_link(t('.character_relationship_index'), incident_character_relationships_path(@incident), "character_relationships") %>
   </li>
 
   <li>
-    <%= incident_menu_link("事件時系列登録", incident_incident_times_path(@incident), "incident_times") %>
+    <%= incident_menu_link(t('.incident_time_index'), incident_incident_times_path(@incident), "incident_times") %>
   </li>
 
   <li>
-    <%= incident_menu_link("推理メモ", incident_memos_path(@incident), "memos") %>
+    <%= incident_menu_link(t('.memo_index'), incident_memos_path(@incident), "memos") %>
   </li>
 </ul>

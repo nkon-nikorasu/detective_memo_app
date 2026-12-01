@@ -7,13 +7,13 @@
     <%= render 'shared/flash' %>
   </div>
   <div class="flex justify-center mt-2">
-    <%= link_to "新規作成", new_incident_path, data: {turbo_frame: "modal" }, class: "flex border-2 rounded-xl h-10 w-30 items-center justify-center hover:bg-gray-500 active:bg-black active:text-white" %>
+    <%= link_to t('.new_incident'), new_incident_path, data: {turbo_frame: "modal" }, class: "flex border-2 rounded-xl h-10 w-30 items-center justify-center hover:bg-gray-500 active:bg-black active:text-white" %>
   </div>
   <div class="flex flex-col text-center">
     <% if @incidents.present? %>
       <%= render @incidents %>
     <% else %>
-      <p>まだ事件記録がありません。最初の事件を登録してみましょう。</p>
+      <p><%= t('.no_incident') %></p>
     <% end %>
   </div>
   <div class="flex justify-center mb-3">
