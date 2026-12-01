@@ -148,3 +148,6 @@ ja:
       character_relationship_index: 人物相関図
       incident_time_index: 事件時系列登録
       memo_index: 推理メモ
+    footer:
+      terms: 利用規約
+      privacy: プライバシーポリシー
