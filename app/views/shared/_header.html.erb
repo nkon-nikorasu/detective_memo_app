@@ -8,13 +8,13 @@
     
   <% if user_signed_in?%>
     <div class="flex shrink-0 items-center gap-2 md:gap-8 md:mr-4">
-      <%= link_to t('header.incidents'), incidents_path, class: "whitespace-nowrap border-2 p-2 text-xs sm:text-sm md:text-base rounded-xl hover:bg-gray-500 active:bg-black active:text-white" %>
-      <%= link_to t('header.logout'), destroy_user_session_path, data: { turbo_method: :delete }, class: "whitespace-nowrap border-2 p-2 text-xs sm:text-sm md:text-base rounded-xl hover:bg-gray-500 active:bg-black active:text-white" %>
+      <%= link_to t('.incidents'), incidents_path, class: "whitespace-nowrap border-2 p-2 text-xs sm:text-sm md:text-base rounded-xl hover:bg-gray-500 active:bg-black active:text-white" %>
+      <%= link_to t('.logout'), destroy_user_session_path, data: { turbo_method: :delete }, class: "whitespace-nowrap border-2 p-2 text-xs sm:text-sm md:text-base rounded-xl hover:bg-gray-500 active:bg-black active:text-white" %>
     </div>
   <% else %>
     <div class="flex shrink-0 items-center gap-2 md:gap-8 md:mr-4">
-      <%= link_to t('header.sign_up'), new_user_registration_path, class: "whitespace-nowrap border-2 p-2 text-xs sm:text-sm md:text-base rounded-xl hover:bg-gray-500 active:bg-black active:text-white" %>
-      <%= link_to t('header.login'), new_user_session_path, class: "whitespace-nowrap border-2 p-2 text-xs sm:text-sm md:text-base rounded-xl hover:bg-gray-500 active:bg-black active:text-white" %>
+      <%= link_to t('.sign_up'), new_user_registration_path, class: "whitespace-nowrap border-2 p-2 text-xs sm:text-sm md:text-base rounded-xl hover:bg-gray-500 active:bg-black active:text-white" %>
+      <%= link_to t('.login'), new_user_session_path, class: "whitespace-nowrap border-2 p-2 text-xs sm:text-sm md:text-base rounded-xl hover:bg-gray-500 active:bg-black active:text-white" %>
     </div>
   <% end %>
   
