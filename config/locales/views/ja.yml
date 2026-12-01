@@ -72,7 +72,7 @@ ja:
       title: 事件時系列登録
     index:
       title: 事件時系列登録
-      new_incident_time: 事件時系列登録
+      new_incident_time: 時系列登録
       date: 日時
       index: 時系列一覧
       edit: 更新
