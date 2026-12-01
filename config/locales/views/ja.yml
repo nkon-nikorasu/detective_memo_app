@@ -140,3 +140,11 @@ ja:
       incidents: 事件記録一覧
     sidebar:
       title: 事件メニュー
+    incident_menu_links:
+      incident_show: 事件詳細
+      book_update: 書籍変更
+      book_create: 書籍登録
+      character_index: 登場人物登録
+      character_relationship_index: 人物相関図
+      incident_time_index: 事件時系列登録
+      memo_index: 推理メモ
