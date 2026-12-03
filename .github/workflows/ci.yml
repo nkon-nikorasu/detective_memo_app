@@ -71,6 +71,14 @@ jobs:
       
       - name: Setup Chrome
         uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: "152"
+          install-chromedriver: true
+
+      - name: Check Chrome version
+        run: |
+          chrome --version
+          chromedriver --version
 
       - name: Install JavaScript dependencies
         run: yarn install --frozen-lockfile
