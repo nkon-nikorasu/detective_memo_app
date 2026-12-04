@@ -48,9 +48,10 @@ RSpec.configure do |config|
   config.before(:each, type: :system) do
     if ENV["SELENIUM_DRIVER_URL"].present?
       driven_by :remote_chrome
-
       Capybara.server_host = IPSocket.getaddress(Socket.gethostname)
       Capybara.app_host = "http://#{Capybara.server_host}:#{Capybara.server_port}"
+    elsif ENV["CI"] == "true"
+      driven_by :ci_chrome
     else
       driven_by :selenium_chrome_headless
     end
