@@ -77,8 +77,12 @@ jobs:
           install-chromedriver: true
 
       - name: Check Chrome version
+        env:
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: |
-          chrome --version
+          echo "CHROME_BIN=$CHROME_BIN"
+          test -n "$CHROME_BIN"
+          "$CHROME_BIN" --version
           chromedriver --version
 
       - name: Install JavaScript dependencies

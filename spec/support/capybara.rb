@@ -13,3 +13,19 @@ Capybara.register_driver :remote_chrome do |app|
     capabilities: options
   )
 end
+
+Capybara.register_driver :ci_chrome do |app|
+  options = Selenium::WebDriver::Chrome::Options.new
+
+  options.add_argument("no-sandbox")
+  options.add_argument("headless")
+  options.add_argument("disable-gpu")
+  options.add_argument("window-size=1680,1050")
+  options.binary = ENV.fetch("CHROME_BIN")
+
+  Capybara::Selenium::Driver.new(
+    app,
+    browser: :chrome,
+    options: options
+  )
+end

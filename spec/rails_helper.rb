@@ -50,10 +50,10 @@ RSpec.configure do |config|
       driven_by :remote_chrome
       Capybara.server_host = IPSocket.getaddress(Socket.gethostname)
       Capybara.app_host = "http://#{Capybara.server_host}:#{Capybara.server_port}"
+    elsif ENV["CI"] == "true"
+      driven_by :ci_chrome
     else
-      driven_by :selenium_chrome_headless do |options|
-        options.binary = ENV["CHROME_BIN"] if ENV["CHROME_BIN"].present?
-      end
+      driven_by :selenium_chrome_headless
     end
   end
   # If you're not using ActiveRecord, or you'd prefer not to run each of your
