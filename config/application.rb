@@ -23,6 +23,7 @@ module Myapp
     #
     config.time_zone = "Tokyo"
     config.active_record.default_timezone = :local
+    config.active_support.to_time_preserves_timezone = :zone
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end
