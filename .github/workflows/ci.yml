@@ -70,7 +70,20 @@ jobs:
           bundler-cache: true
       
       - name: Setup Chrome
+        id: setup-chrome
         uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: "152"
+          install-chromedriver: true
+
+      - name: Check Chrome version
+        env:
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: |
+          echo "CHROME_BIN=$CHROME_BIN"
+          test -n "$CHROME_BIN"
+          "$CHROME_BIN" --version
+          chromedriver --version
 
       - name: Install JavaScript dependencies
         run: yarn install --frozen-lockfile
@@ -88,10 +101,11 @@ jobs:
         run: bin/rails db:prepare
 
       - name: Run RSpec
+        run: bundle exec rspec
         env:
           RAILS_ENV: test
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/detective_memo_test
-        run: bundle exec rspec
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
 
       - name: Keep screenshots from failed system tests
         uses: actions/upload-artifact@v4

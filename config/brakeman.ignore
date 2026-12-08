@@ -1,0 +1,28 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "66e92d62ba21aefa9df9cb594bc28c35986fdf7feabce2091df4432e5ebc0fb5",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/controllers/characters_controller.rb",
+      "line": 42,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.require(:character).permit(:name, :gender, :age, :role, :body)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "CharactersController",
+        "method": "character_params"
+      },
+      "user_input": ":role",
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ],
+      "note": "Characterモデルのrole属性は小説の登場人物の役割を保存するためのものであり、ユーザーの権限管理には使用していない。また、current_userに紐づく事件と登場人物のみを取得することでアクセス制御を行っているため、誤検知と判断した。"
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}
