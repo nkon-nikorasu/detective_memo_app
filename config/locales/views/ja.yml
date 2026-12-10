@@ -93,8 +93,6 @@ ja:
       no_gender: 未設定
       no_age: 未設定
       no_role: 未設定
-      edit: 編集
-      delete: 削除
     form:
       name_placeholder: 名前を入力してください
       gender_blank: 指定なし
