@@ -45,7 +45,7 @@ gem "devise-i18n"
 
 gem "devise-i18n-views"
 
-gem "rails-i18n", "~> 8.0.0"
+gem "rails-i18n", "~> 8.1.0"
 
 gem "enum_help"
 
