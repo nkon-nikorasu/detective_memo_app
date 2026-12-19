@@ -8,6 +8,8 @@ export default class extends Controller {
   }
 
   connect() {
-    Turbo.visit(this.urlValue)
+    const url = this.urlValue
+    this.element.remove()
+    Turbo.visit(url)
   }
 }
