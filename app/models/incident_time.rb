@@ -9,7 +9,7 @@ class IncidentTime < ApplicationRecord
   validate :valid_date_combination
   validate :valid_date_structure
 
-  acts_as_list
+  acts_as_list scope: :incident
 
   belongs_to :incident
 

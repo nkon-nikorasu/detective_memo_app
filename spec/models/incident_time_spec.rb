@@ -398,4 +398,46 @@ RSpec.describe IncidentTime, type: :model do
       end
     end
   end
+
+  describe "並び順の管理" do
+    let(:incident) { create(:incident) }
+    let(:other_incident) { create(:incident) }
+
+    it "同じ事件内でpositionが順番に設定される" do
+      first = create(:incident_time, incident: incident)
+      second = create(:incident_time, incident: incident)
+      third = create(:incident_time, incident: incident)
+
+      expect(first.reload.position).to eq(1)
+      expect(second.reload.position).to eq(2)
+      expect(third.reload.position).to eq(3)
+    end
+
+    it "別の事件ではpositionが1から設定される" do
+      create(:incident_time, incident: incident)
+      create(:incident_time, incident: incident)
+
+      other_time = create(:incident_time, incident: other_incident)
+
+      expect(other_time.position).to eq(1)
+    end
+
+    it "事件の先頭の時系列を上に移動しても別の事件に影響しない" do
+      other_time = create(:incident_time, incident: other_incident)
+      first = create(:incident_time, incident: incident)
+
+      expect {
+        first.move_higher
+      }.not_to change { other_time.reload.position }
+    end
+
+    it "事件の末尾の時系列を下に移動しても別の事件に影響しない" do
+      last = create(:incident_time, incident: incident)
+      other_time = create(:incident_time, incident: other_incident)
+
+      expect {
+        last.move_lower
+      }.not_to change { other_time.reload.position }
+    end
+  end
 end
