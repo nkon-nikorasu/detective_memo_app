@@ -439,5 +439,117 @@ RSpec.describe IncidentTime, type: :model do
         last.move_lower
       }.not_to change { other_time.reload.position }
     end
+
+    it "同じ事件内で時系列を上に移動できる" do
+      first = create(:incident_time, incident: incident)
+      second = create(:incident_time, incident: incident)
+      third = create(:incident_time, incident: incident)
+
+      second.move_higher
+
+      expect(first.reload.position).to eq(2)
+      expect(second.reload.position).to eq(1)
+      expect(third.reload.position).to eq(3)
+    end
+
+    it "同じ事件内で時系列を下に移動できる" do
+      first = create(:incident_time, incident: incident)
+      second = create(:incident_time, incident: incident)
+      third = create(:incident_time, incident: incident)
+
+      second.move_lower
+
+      expect(first.reload.position).to eq(1)
+      expect(second.reload.position).to eq(3)
+      expect(third.reload.position).to eq(2)
+    end
+
+    it "先頭の時系列を上に移動しても並び順が変化しない" do
+      first = create(:incident_time, incident: incident)
+      second = create(:incident_time, incident: incident)
+
+      first.move_higher
+
+      expect(first.reload.position).to eq(1)
+      expect(second.reload.position).to eq(2)
+    end
+
+    it "末尾の時系列を下に移動しても並び順が変化しない" do
+      first = create(:incident_time, incident: incident)
+      second = create(:incident_time, incident: incident)
+
+      second.move_lower
+
+      expect(first.reload.position).to eq(1)
+      expect(second.reload.position).to eq(2)
+    end
+
+    it "時系列を削除すると残りのpositionが詰められる" do
+      first = create(:incident_time, incident: incident)
+      second = create(:incident_time, incident: incident)
+      third = create(:incident_time, incident: incident)
+
+      second.destroy!
+
+      expect(first.reload.position).to eq(1)
+      expect(third.reload.position).to eq(2)
+    end
+
+    it "時系列を削除した後も新しい時系列は末尾に追加される" do
+      first = create(:incident_time, incident: incident)
+      second = create(:incident_time, incident: incident)
+      third = create(:incident_time, incident: incident)
+
+      second.destroy!
+
+      new_time = create(:incident_time, incident: incident)
+
+      expect(first.reload.position).to eq(1)
+      expect(third.reload.position).to eq(2)
+      expect(new_time.reload.position).to eq(3)
+    end
+
+    it "時系列を並び替えても別ユーザーの時系列に影響しない" do
+      user = create(:user)
+      other_user = create(:user)
+
+      own_incident = create(:incident, user: user)
+      other_incident = create(:incident, user: other_user)
+
+      first = create(:incident_time, incident: own_incident)
+      second = create(:incident_time, incident: own_incident)
+
+      other_first = create(:incident_time, incident: other_incident)
+      other_second = create(:incident_time, incident: other_incident)
+
+      second.move_higher
+
+      expect(first.reload.position).to eq(2)
+      expect(second.reload.position).to eq(1)
+
+      expect(other_first.reload.position).to eq(1)
+      expect(other_second.reload.position).to eq(2)
+    end
+
+    it "時系列を削除しても別ユーザーの時系列に影響しない" do
+      user = create(:user)
+      other_user = create(:user)
+
+      own_incident = create(:incident, user: user)
+      other_incident = create(:incident, user: other_user)
+
+      first = create(:incident_time, incident: own_incident)
+      second = create(:incident_time, incident: own_incident)
+
+      other_first = create(:incident_time, incident: other_incident)
+      other_second = create(:incident_time, incident: other_incident)
+
+      first.destroy!
+
+      expect(second.reload.position).to eq(1)
+
+      expect(other_first.reload.position).to eq(1)
+      expect(other_second.reload.position).to eq(2)
+    end
   end
 end
