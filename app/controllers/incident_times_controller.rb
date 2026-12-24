@@ -36,12 +36,12 @@ class IncidentTimesController < ApplicationController
 
   def move_higher
     @incident_time.move_higher
-    redirect_to incident_incident_times_path(@incident, anchor: "table-time-record")
+    redirect_to incident_incident_times_path(@incident, anchor: "table-time-record"), status: :see_other
   end
 
   def move_lower
     @incident_time.move_lower
-    redirect_to incident_incident_times_path(@incident, anchor: "table-time-record")
+    redirect_to incident_incident_times_path(@incident, anchor: "table-time-record"), status: :see_other
   end
 
   private
