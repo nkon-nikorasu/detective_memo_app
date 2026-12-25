@@ -27,8 +27,8 @@ Rails.application.routes.draw do
     end
     resources :incident_times, only: %i[ index new create edit update destroy ] do
       member do
-        get :move_higher
-        get :move_lower
+        patch :move_higher
+        patch :move_lower
       end
     end
     resources :characters, only: %I[ index new create edit update destroy]

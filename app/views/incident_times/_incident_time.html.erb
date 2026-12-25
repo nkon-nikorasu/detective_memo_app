@@ -1,10 +1,27 @@
 <tr id="time-record-<%= incident_time.id %>">
   <td class="text-center p-2">
-    <%= link_to move_higher_incident_incident_time_path(incident_time.incident, incident_time), data: { turbo: false }, class: "flex justify-center w-full hover:bg-gray-100 active:bg-gray-300" do %>
-      <%= image_tag "up.png", class: "w-6 h-6 object-contain" %>
+    <% unless incident_time_iteration.first? %>
+      <%= button_to move_higher_incident_incident_time_path(incident_time.incident, incident_time),
+                    method: :patch,
+                    form: { data: { turbo: false }, class: "w-full" },
+                    class: "flex justify-center w-full hover:bg-gray-100 active:bg-gray-300",
+                    aria: { label: t('.move_higher') } do %>
+        <%= image_tag "up.png", class: "w-6 h-6 object-contain", alt: "" %>
+      <% end %>
+    <% else %>
+      <div class="h-6"></div>
     <% end %>
-    <%= link_to move_lower_incident_incident_time_path(incident_time.incident, incident_time), data: { turbo: false }, class: "flex justify-center w-full hover:bg-gray-100 active:bg-gray-300" do %>
-      <%= image_tag "down.png", class: "w-6 h-6 object-contain" %>
+
+    <% unless incident_time_iteration.last? %>
+      <%= button_to move_lower_incident_incident_time_path(incident_time.incident, incident_time),
+                    method: :patch,
+                    form: { data: { turbo: false }, class: "w-full" },
+                    class: "flex justify-center w-full hover:bg-gray-100 active:bg-gray-300",
+                    aria: { label: t('.move_lower') } do %>
+        <%= image_tag "down.png", class: "w-6 h-6 object-contain", alt: "" %>
+      <% end %>
+    <% else %>
+      <div class="h-6"></div>
     <% end %>
   </td>
   <td class="text-center p-2"><%= display_incident_time(incident_time) %></td>

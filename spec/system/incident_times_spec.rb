@@ -67,4 +67,228 @@ RSpec.describe "IncidentTimes", type: :system do
       end
     end
   end
+
+  describe "移動ボタンの表示制御" do
+    context "時系列が1件の場合" do
+      let!(:first) { create(:incident_time, incident: incident) }
+
+      it "上下の移動ボタンが表示されない" do
+        visit incident_incident_times_path(incident)
+
+        within "#time-record-#{first.id}" do
+          expect(page).to have_no_css('button[aria-label="上に移動"]')
+          expect(page).to have_no_css('button[aria-label="下に移動"]')
+        end
+      end
+    end
+
+    context "時系列が3件の場合" do
+      let!(:first) { create(:incident_time, incident: incident) }
+      let!(:second) { create(:incident_time, incident: incident) }
+      let!(:third) { create(:incident_time, incident: incident) }
+
+      it "先頭・中間・末尾で移動ボタンが正しく表示される" do
+        visit incident_incident_times_path(incident)
+
+        within "#time-record-#{first.id}" do
+          expect(page).to have_no_css('button[aria-label="上に移動"]')
+          expect(page).to have_css('button[aria-label="下に移動"]')
+        end
+
+        within "#time-record-#{second.id}" do
+          expect(page).to have_css('button[aria-label="上に移動"]')
+          expect(page).to have_css('button[aria-label="下に移動"]')
+        end
+
+        within "#time-record-#{third.id}" do
+          expect(page).to have_css('button[aria-label="上に移動"]')
+          expect(page).to have_no_css('button[aria-label="下に移動"]')
+        end
+      end
+    end
+  end
+
+  describe "時系列の並び替え" do
+    let!(:first) { create(:incident_time, incident: incident) }
+    let!(:second) { create(:incident_time, incident: incident) }
+    let!(:third) { create(:incident_time, incident: incident) }
+
+    it "上ボタンで時系列を上に移動できる" do
+      visit incident_incident_times_path(incident)
+
+      within "#time-record-#{second.id}" do
+        find('button[aria-label="上に移動"]').click
+      end
+
+      expect(page).to have_css(
+        "#table-time-record > tr:nth-child(1)#time-record-#{second.id}"
+      )
+
+      expect(all("#table-time-record > tr").map { |row| row[:id] }).to eq(
+        [
+          "time-record-#{second.id}",
+          "time-record-#{first.id}",
+          "time-record-#{third.id}"
+        ]
+      )
+
+      expect(second.reload.position).to eq(1)
+      expect(first.reload.position).to eq(2)
+      expect(third.reload.position).to eq(3)
+
+      within "#time-record-#{second.id}" do
+        expect(page).to have_no_css('button[aria-label="上に移動"]')
+        expect(page).to have_css('button[aria-label="下に移動"]')
+      end
+    end
+
+    it "下ボタンで時系列を下に移動できる" do
+      visit incident_incident_times_path(incident)
+
+      within "#time-record-#{second.id}" do
+        find('button[aria-label="下に移動"]').click
+      end
+
+      expect(page).to have_css(
+        "#table-time-record > tr:nth-child(3)#time-record-#{second.id}"
+      )
+
+      expect(all("#table-time-record > tr").map { |row| row[:id] }).to eq(
+        [
+          "time-record-#{first.id}",
+          "time-record-#{third.id}",
+          "time-record-#{second.id}"
+        ]
+      )
+
+      expect(first.reload.position).to eq(1)
+      expect(third.reload.position).to eq(2)
+      expect(second.reload.position).to eq(3)
+
+      within "#time-record-#{second.id}" do
+        expect(page).to have_css('button[aria-label="上に移動"]')
+        expect(page).to have_no_css('button[aria-label="下に移動"]')
+      end
+    end
+  end
+
+  describe "Turbo Streamによる移動ボタンの更新" do
+    let!(:first) { create(:incident_time, incident: incident) }
+    let!(:second) { create(:incident_time, incident: incident) }
+
+    it "新規登録後に移動ボタンの表示が更新される" do
+      visit incident_incident_times_path(incident)
+
+      within "#time-record-#{second.id}" do
+        expect(page).to have_no_css('button[aria-label="下に移動"]')
+      end
+
+      click_link "時系列登録"
+
+      within "#time-record-form" do
+        fill_in "incident_time_body", with: "新しい時系列"
+        click_button "登録"
+      end
+
+      expect(page).to have_content("新しい時系列")
+
+      new_time = incident.incident_times.find_by!(body: "新しい時系列")
+
+      expect(page).to have_css("#table-time-record > tr", count: 3)
+
+      within "#time-record-#{second.id}" do
+        expect(page).to have_css('button[aria-label="上に移動"]')
+        expect(page).to have_css('button[aria-label="下に移動"]')
+      end
+
+      within "#time-record-#{new_time.id}" do
+        expect(page).to have_css('button[aria-label="上に移動"]')
+        expect(page).to have_no_css('button[aria-label="下に移動"]')
+      end
+
+      expect(new_time.position).to eq(3)
+    end
+
+    it "先頭削除後に移動ボタンの表示が更新される" do
+      third = create(:incident_time, incident: incident)
+
+      visit incident_incident_times_path(incident)
+
+      accept_confirm do
+        within "#time-record-#{first.id}" do
+          click_link "削除"
+        end
+      end
+
+      expect(page).to have_no_css("#time-record-#{first.id}")
+
+      within "#time-record-#{second.id}" do
+        expect(page).to have_no_css('button[aria-label="上に移動"]')
+        expect(page).to have_css('button[aria-label="下に移動"]')
+      end
+
+      expect(second.reload.position).to eq(1)
+      expect(third.reload.position).to eq(2)
+      expect(IncidentTime.exists?(first.id)).to be false
+    end
+
+    it "末尾削除後に移動ボタンの表示が更新される" do
+      third = create(:incident_time, incident: incident)
+
+      visit incident_incident_times_path(incident)
+
+      accept_confirm do
+        within "#time-record-#{third.id}" do
+          click_link "削除"
+        end
+      end
+
+      expect(page).to have_no_css("#time-record-#{third.id}")
+
+      within "#time-record-#{second.id}" do
+        expect(page).to have_css('button[aria-label="上に移動"]')
+        expect(page).to have_no_css('button[aria-label="下に移動"]')
+      end
+
+      expect(first.reload.position).to eq(1)
+      expect(second.reload.position).to eq(2)
+      expect(IncidentTime.exists?(third.id)).to be false
+    end
+
+    it "編集後も移動ボタンの表示と並び順が維持される" do
+      visit incident_incident_times_path(incident)
+
+      within "#time-record-#{first.id}" do
+        click_link "更新"
+      end
+
+      within "#time-record-form" do
+        fill_in "incident_time_body", with: "編集後の時系列"
+        click_button "更新"
+      end
+
+      expect(page).to have_content("編集後の時系列")
+
+      within "#time-record-#{first.id}" do
+        expect(page).to have_no_css('button[aria-label="上に移動"]')
+        expect(page).to have_css('button[aria-label="下に移動"]')
+      end
+
+      within "#time-record-#{second.id}" do
+        expect(page).to have_css('button[aria-label="上に移動"]')
+        expect(page).to have_no_css('button[aria-label="下に移動"]')
+      end
+
+      expect(all("#table-time-record > tr").map { |row| row[:id] }).to eq(
+        [
+          "time-record-#{first.id}",
+          "time-record-#{second.id}"
+        ]
+      )
+
+      expect(first.reload.body).to eq("編集後の時系列")
+      expect(first.position).to eq(1)
+      expect(second.reload.position).to eq(2)
+    end
+  end
 end
