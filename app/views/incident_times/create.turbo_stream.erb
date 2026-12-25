@@ -3,8 +3,8 @@
     <%= render 'incident_times/form', incident: @incident, incident_time: @incident_time %>
   <% end %>
 <% else %>
-  <%= turbo_stream.append "table-time-record" do %>
-    <%= render partial: 'incident_times/incident_time', locals: { incident_time: @incident_time } %>
+  <%= turbo_stream.update "table-time-record" do %>
+    <%= render @incident_times %>
   <% end %>
   <%= turbo_stream.update "flash" do %>
     <%= render "shared/flash" %>
