@@ -77,11 +77,7 @@ class CharacterRelationshipsController < ApplicationController
   end
 
   def relationships_for_incident
-    character_ids = @incident.characters.select(:id)
-    CharacterRelationship.where(
-      source_character_id: character_ids,
-      target_character_id: character_ids
-    )
+    CharacterRelationship.for_incident(@incident)
   end
 
   def character_relationship_params
@@ -110,12 +106,10 @@ class CharacterRelationshipsController < ApplicationController
   end
 
   def relationships_for_character(character)
-    relationships_for_incident.where(
-      "source_character_id = :id OR target_character_id = :id",
-      id: character.id
-    )
-    .includes(:source_character, :target_character)
-    .order(:created_at, :id)
+    relationships_for_incident
+      .for_character(character)
+      .includes(:source_character, :target_character)
+      .order(:created_at, :id)
   end
 
   def assign_characters(relationship)

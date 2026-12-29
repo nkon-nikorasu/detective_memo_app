@@ -10,6 +10,22 @@ class CharacterRelationship < ApplicationRecord
   validate :characters_must_be_different
   validate :relationship_must_be_unique
 
+  scope :for_incident, ->(incident) {
+    character_ids = incident.characters.select(:id)
+
+    where(
+      source_character_id: character_ids,
+      target_character_id: character_ids
+    )
+  }
+
+  scope :for_character, ->(character) {
+    where(
+      "source_character_id = :id OR target_character_id = :id",
+      id: character.id
+    )
+  }
+
   def other_character(character)
     case character
     when source_character

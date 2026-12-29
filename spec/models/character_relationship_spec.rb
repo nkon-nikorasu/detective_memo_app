@@ -111,6 +111,92 @@ RSpec.describe CharacterRelationship, type: :model do
     end
   end
 
+  describe "scope" do
+    let(:incident) { create(:incident) }
+    let(:another_incident) { create(:incident) }
+
+    let(:character_a) { create(:character, incident: incident) }
+    let(:character_b) { create(:character, incident: incident) }
+    let(:character_c) { create(:character, incident: incident) }
+
+    let(:character_d) { create(:character, incident: another_incident) }
+    let(:character_e) { create(:character, incident: another_incident) }
+
+    let!(:relationship_ab) do
+      create(
+        :character_relationship,
+        source_character: character_a,
+        target_character: character_b
+      )
+    end
+
+    let!(:relationship_bc) do
+      create(
+        :character_relationship,
+        source_character: character_b,
+        target_character: character_c
+      )
+    end
+
+    let!(:relationship_de) do
+      create(
+        :character_relationship,
+        source_character: character_d,
+        target_character: character_e
+      )
+    end
+
+    describe ".for_incident" do
+      it "指定した事件の人物関係を取得できる" do
+        expect(
+          CharacterRelationship.for_incident(incident)
+        ).to match_array([ relationship_ab, relationship_bc ])
+      end
+
+      it "別の事件の人物関係を取得しない" do
+        expect(
+          CharacterRelationship.for_incident(incident)
+        ).not_to include(relationship_de)
+      end
+    end
+
+    describe ".for_character" do
+      it "指定した人物がsource_characterの場合に取得できる" do
+        expect(
+          CharacterRelationship.for_character(character_a)
+        ).to include(relationship_ab)
+      end
+
+      it "指定した人物がtarget_characterの場合に取得できる" do
+        expect(
+          CharacterRelationship.for_character(character_c)
+        ).to include(relationship_bc)
+      end
+
+      it "指定した人物と無関係な人物関係を取得しない" do
+        expect(
+          CharacterRelationship.for_character(character_a)
+        ).to match_array([ relationship_ab ])
+      end
+    end
+
+    describe "scopeの組み合わせ" do
+      it "指定した事件と人物の両方で絞り込める" do
+        expect(
+          CharacterRelationship.for_incident(incident)
+                              .for_character(character_b)
+        ).to match_array([ relationship_ab, relationship_bc ])
+      end
+
+      it "別の事件に所属する人物の関係を取得しない" do
+        expect(
+          CharacterRelationship.for_incident(incident)
+                              .for_character(character_d)
+        ).to be_empty
+      end
+    end
+  end
+
   describe "#other_character" do
     it "source_characterを渡すとtarget_characterを返す" do
       expect(relationship.other_character(source_character)).to eq(target_character)
