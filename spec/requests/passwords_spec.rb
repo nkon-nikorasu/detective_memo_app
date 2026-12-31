@@ -49,6 +49,49 @@ RSpec.describe "Passwords", type: :request do
         expect(flash[:notice]).to eq(registered_notice)
       end
     end
+
+    context "Google認証ユーザーの場合" do
+      let!(:oauth_user) do
+        create(:user,
+              provider: "google_oauth2",
+              uid: "123456789")
+      end
+
+      it "パスワード再設定メールが生成されない" do
+        expect {
+          post user_password_path, params: {
+            user: { email: oauth_user.email }
+          }
+        }.not_to change { ActionMailer::Base.deliveries.count }
+      end
+
+      it "パスワード再設定トークンが発行されない" do
+        expect {
+          post user_password_path, params: {
+            user: { email: oauth_user.email }
+          }
+        }.not_to change { oauth_user.reload.reset_password_token }
+      end
+
+      it "未登録のメールアドレスと同様の応答を返す" do
+        post user_password_path, params: {
+          user: { email: "unknown@example.com" }
+        }
+
+        unknown_status = response.status
+        unknown_location = response.location
+        unknown_notice = flash[:notice]
+
+        post user_password_path, params: {
+          user: { email: oauth_user.email }
+        }
+
+        expect(response.status).to eq(unknown_status)
+        expect(response.location).to eq(unknown_location)
+        expect(flash[:notice]).to be_present
+        expect(flash[:notice]).to eq(unknown_notice)
+      end
+    end
   end
 
   describe "PATCH /users/password" do
@@ -152,6 +195,44 @@ RSpec.describe "Passwords", type: :request do
         get incidents_path
 
         expect(response).to have_http_status(:ok)
+      end
+    end
+
+    context "Google認証ユーザーの場合" do
+      let!(:oauth_user) do
+        create(:user,
+              provider: "google_oauth2",
+              uid: "123456789")
+      end
+
+      it "有効なトークンでもパスワードを変更できない" do
+        token = oauth_user.send(:set_reset_password_token)
+
+        expect {
+          patch user_password_path, params: {
+            user: {
+              reset_password_token: token,
+              password: "new_password",
+              password_confirmation: "new_password"
+            }
+          }
+        }.not_to change { oauth_user.reload.encrypted_password }
+      end
+
+      it "パスワード再設定を拒否された場合はログインできない" do
+        token = oauth_user.send(:set_reset_password_token)
+
+        patch user_password_path, params: {
+          user: {
+            reset_password_token: token,
+            password: "new_password",
+            password_confirmation: "new_password"
+          }
+        }
+
+        get incidents_path
+
+        expect(response).to redirect_to(new_user_session_path)
       end
     end
   end
