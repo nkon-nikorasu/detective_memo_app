@@ -28,12 +28,25 @@ class User < ApplicationRecord
     end
   end
 
-  # OAuthユーザーにはパスワード入力を要求しない
-  def password_required?
-    super && provider.blank?
+  def send_reset_password_instructions
+    return if provider.present?
+
+    super
   end
 
-  def password_changeable?
-    provider.blank?
+  def reset_password(new_password, new_password_confirmation)
+    if provider.present?
+      errors.add(:reset_password_token, :invalid)
+      return false
+    end
+
+    super
+  end
+
+  def self.find_for_database_authentication(conditions)
+    user = super
+    return nil if user&.provider.present?
+
+    user
   end
 end

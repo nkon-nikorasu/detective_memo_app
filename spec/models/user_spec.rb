@@ -27,4 +27,29 @@ RSpec.describe User, type: :model do
       expect(duplicate_user).to be_invalid
     end
   end
+
+  describe ".from_omniauth" do
+    let(:auth) do
+      OmniAuth::AuthHash.new(
+        provider: "google_oauth2",
+        uid: "123456789",
+        info: {
+          email: "google_user@example.com",
+          email_verified: true
+        }
+      )
+    end
+
+    it "初回のGoogle認証でユーザーを作成できる" do
+      expect {
+        User.from_omniauth(auth)
+      }.to change(User, :count).by(1)
+
+      user = User.find_by!(email: auth.info.email)
+
+      expect(user.provider).to eq("google_oauth2")
+      expect(user.uid).to eq("123456789")
+      expect(user.encrypted_password).to be_present
+    end
+  end
 end
